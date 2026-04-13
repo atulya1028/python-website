@@ -1,0 +1,21 @@
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block page_title %}My Blog{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+    {% block css_files %}{% endblock %}
+</head>
+<body>
+    <header>
+        <h1><a href="{% url 'home' %}">Home Page</a></h1>
+        <nav>
+            <a href="{% url 'all-posts' %}">All Posts</a>
+        </nav>
+
+    {{ active_page }}
+    </header>
+    {% block body_content %}{% endblock %}
+</body>
+</html>

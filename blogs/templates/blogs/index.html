@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block css_files %}
+    <link rel="stylesheet" href="{% static 'blogs/app.css' %}">
+{% endblock %}
+
+{% block page_title %}
+    Our blog post home page
+{% endblock %}
+
+{% block body_content %}
+    <section>
+        <header>
+            <h1>Welcome to my Personal Blog Post</h1>
+            <h2>I write about Python and related stuff</h2>
+            <img src="{% static 'blogs/images/author.png' %}" alt="Author" />
+        </header>
+    </section>
+    <section>
+        <h2>Featured Posts</h2>
+        <ul>
+            {% for blog in l_blogs %}
+        <li>
+            <article>
+            <a href="{% url 'blog-post' blog=blog.slug %}">{{ blog.title }}</a>
+            <img src="{% static 'blogs/images/'|add:blog.image %}" alt="{{ blog.title }}">
+            <div>
+                <p>{{ blog.preview }}</p>
+            </div>
+        </article>
+        </li>
+        {% endfor %}
+        </ul>
+    </section>
+
+
+{% endblock %}
